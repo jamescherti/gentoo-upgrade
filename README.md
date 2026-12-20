@@ -16,7 +16,7 @@ The tool also supports optional before and after hooks, allowing custom scripts 
 ## Requirements
 
 - Gentoo Linux
-- Python 3.10 or later (`dev-lang/python`)
+- Python 3.11 or later (`dev-lang/python`)
 - emerge (`sys-apps/portage`) and eselect (`app-admin/eselect`)
 - `app-portage/gentoolkit` for `revdep-rebuild` and `eclean-dist`.
 
@@ -46,7 +46,7 @@ To verify the installation without starting an upgrade, run:
 
 ### Alternative: Installation in a virtual environment
 
-To install from GitHub into a dedicated virtual environment, run the following as root with Git installed. Use a Python 3.10 or newer interpreter for the first command.
+To install from GitHub into a dedicated virtual environment, run the following as root with Git installed.
 
 ```sh
 python3 -m venv /opt/gentoo-upgrade
