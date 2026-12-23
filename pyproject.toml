@@ -22,7 +22,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "gentoo-upgrade"
-version = "0.9.9"
+version = "1.0.0"
 description = "Upgrade Gentoo Linux."
 readme = "README.md"
 requires-python = ">=3.11, <4"
