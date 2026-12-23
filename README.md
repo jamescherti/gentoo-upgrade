@@ -67,13 +67,13 @@ To also run cleanup tasks after a successful upgrade:
 gentoo-upgrade --sync --ask --clean
 ```
 
-|Option         |Behavior                                                                                                       |
-|---------------|---------------------------------------------------------------------------------------------------------------|
-|`--sync`       |Run `emerge --sync` before checking for updates. By default, use the current local repositories.               |
-|`-a`, `--ask`  |Ask before upgrade and cleanup operations, including depclean. By default, the script requests no confirmation.|
-|`-c`, `--clean`|Run cleanup tasks after a successful upgrade. Disabled by default.                                             |
-|`-q`, `--quiet`|Reduce Portage output and run `eclean-dist` quietly.                                                           |
-|`-h`, `--help` |Show command-line help and exit.                                                                               |
+| Option          | Behavior                                                                                                 |
+|-----------------|----------------------------------------------------------------------------------------------------------|
+| `--sync`        | Run `emerge --sync` before checking for updates. By default, use the current local repositories.         |
+| `-a`, `--ask`   | Ask before upgrade operations; cleanup tasks never ask. By default, the script requests no confirmation. |
+| `-c`, `--clean` | Run cleanup tasks after a successful upgrade. Disabled by default.                                       |
+| `-q`, `--quiet` | Reduce Portage output and run `eclean-dist` quietly.                                                     |
+| `-h`, `--help`  | Show command-line help and exit.                                                                         |
 
 ## Before and after hooks
 

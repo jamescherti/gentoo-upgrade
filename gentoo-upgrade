@@ -113,15 +113,6 @@ class GentooUpgrade:
     def _set_post_upgrade_task(self, name: str, *, enabled: bool) -> None:
         self.cfg_dict["post_upgrade_tasks"][name] = enabled
 
-    def _confirm_cleanup(self, description: str) -> bool:
-        if not self._ask:
-            return True
-        try:
-            return input(f"Run {description}? [y/N] ").strip().lower() in {"y", "yes"}
-        except EOFError:
-            self._logger.warning("No response available; skipping %s", description)
-            return False
-
     def rebuild_dependencies(self) -> None:
         """Run pending library rebuilds and save each successful completion."""
         # Saved tasks are independent of whether a new world update is needed.
@@ -147,23 +138,22 @@ class GentooUpgrade:
 
         if self._get_post_upgrade_task("emerge-depclean"):
             self._logger.info("[CLEAN] emerge --depclean")
-            self.emerge(["--depclean"])
+            # Cleanup never prompts, even with --ask: --ask only gates upgrades.
+            self.emerge(["--depclean"], ignore_ask=True)
 
             # The --deep option can be added to make eclean-dist remove source
             # code archives that do not belong to an installed ebuild. This will
             # remove many more archives while providing a modest safety net,
             # since the archives of installed ebuilds remain available in case
             # rebuilds are needed.
-            if self._confirm_cleanup("eclean-dist --deep"):
-                self._logger.info("[CLEAN] eclean-dist --deep")
-                cmd = ["eclean-dist"]
-                if self._quiet:
-                    cmd += ["--quiet"]
-                cmd += ["--deep"]
-                self.run(cmd)
+            self._logger.info("[CLEAN] eclean-dist --deep")
+            cmd = ["eclean-dist"]
+            if self._quiet:
+                cmd += ["--quiet"]
+            cmd += ["--deep"]
+            self.run(cmd)
 
-                # Keep the task pending if distfile cleanup is skipped.
-                self._set_post_upgrade_task("emerge-depclean", enabled=False)
+            self._set_post_upgrade_task("emerge-depclean", enabled=False)
 
     @staticmethod
     def delete_dir_contents(directory_path: str | os.PathLike[str]) -> Iterator[Path]:
@@ -361,7 +351,7 @@ def parse_args() -> argparse.Namespace:
         default=False,
         action="store_true",
         required=False,
-        help="Ask before upgrade and cleanup operations",
+        help="Ask before upgrade operations (cleanup never asks)",
     )
 
     parser.add_argument(
